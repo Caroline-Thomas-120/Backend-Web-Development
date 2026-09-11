@@ -7,9 +7,15 @@
  *   - sets it as the "X-Request-Id" response header
  *   - calls next() so the request continues down the pipeline
  */
+const crypto = require("crypto");
 
-const { randomUUID } = require('crypto');
+function requestId(req, res, next) {
+  const id = crypto.randomUUID();
 
-module.exports = function requestId(req, res, next) {
-  // TODO: implement the four steps described above.
-};
+  req.id = id;
+  res.setHeader("X-Request-Id", id);
+
+  next();
+}
+
+module.exports = requestId;
